@@ -1,0 +1,16 @@
+{
+  "name": "locker-system",
+  "private": true,
+  "packageManager": "pnpm@10.1.0",
+  "scripts": {
+    "dev:web": "pnpm --filter @locker/web dev",
+    "build:web": "pnpm --filter @locker/web build",
+    "start:web": "pnpm --filter @locker/web start",
+    "typecheck:web": "pnpm --filter @locker/web typecheck",
+    "typecheck:backend": "pnpm --filter @locker/backend typecheck",
+    "typecheck:miniapp": "pnpm --filter @locker/miniapp typecheck"
+  },
+  "dependencies": {
+    "22": "^0.0.0"
+  }
+}

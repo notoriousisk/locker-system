@@ -1,0 +1,35 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          "notoriousisk@gmail.com"
+        ];
+    }
+
+    match /publicCells/{cellId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /cells/{cellId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /events/{eventId} {
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
